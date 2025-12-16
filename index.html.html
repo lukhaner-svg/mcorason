@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor Briel 💍</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta property="og:title" content="Para mi amor Briel 💖">
+    <meta property="og:description" content="Una sorpresa especial con una pregunta muy importante...">
+    <meta name="theme-color" content="#ff1493">
+    <bgsound src="takeon.mp3" autoplay loop="infinite"></bgsound>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { 
+            width: 100%; height: 100%; overflow: hidden; 
+            background: #000; font-family: 'Georgia', serif; 
+            cursor: default; user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .contenedor {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, #1a001a 0%, #000 70%);
+            display: flex; justify-content: center; align-items: center; 
+            z-index: 1; overflow: hidden;
+            touch-action: manipulation;
+        }
+        
+        .corazon-contenedor {
+            position: relative; z-index: 10; cursor: pointer;
+            width: 300px; height: 300px; display: flex;
+            justify-content: center; align-items: center;
+            animation: flotar 3s ease-in-out infinite;
+            transition: transform 0.3s;
+        }
+        
+        .corazon {
+            width: 300px; height: 300px; 
+            background: linear-gradient(45deg, #ffb6c1, #ff69b4, #ff1493);
+            position: absolute; transform: rotate(-45deg);
+            box-shadow: 0 0 50px #ff1493, 0 0 100px rgba(255, 20, 147, 0.5);
+            animation: latido 1.2s ease-in-out infinite; 
+            border-radius: 10px;
+        }
+        
+        .corazon:before, .corazon:after {
+            content: ''; width: 300px; height: 300px;
+            background: linear-gradient(45deg, #ffb6c1, #ff69b4, #ff1493);
+            border-radius: 50%; position: absolute;
+        }
+        .corazon:before { top: -150px; left: 0; }
+        .corazon:after { top: 0; left: 150px; }
+        
+        .texto-corazon {
+            position: absolute; top: 50%; left: 50%; 
+            transform: translate(-50%, -50%);
+            color: #8b0000; font-size: 28px; font-weight: bold; 
+            text-align: center; font-family: 'Brush Script MT', cursive; 
+            width: 200px; z-index: 20;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
+        }
+        
+        /* MENSAJE DE PROPUESTA */
+        .mensaje-propu {
+            position: absolute; top: 50%; left: 50%; 
+            transform: translate(-50%, -50%);
+            color: #ff1493; font-size: 36px; text-align: center; 
+            z-index: 90; opacity: 0; display: none; 
+            width: 90%; max-width: 600px;
+            text-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+            font-family: 'Brush Script MT', cursive;
+            background: rgba(0, 0, 0, 0.8); padding: 40px; 
+            border-radius: 20px; border: 3px solid #ff69b4;
+            box-shadow: 0 0 50px rgba(255, 20, 147, 0.5);
+            animation: aparecerMensaje 1s forwards;
+            backdrop-filter: blur(5px);
+            line-height: 1.4;
+        }
+        
+        .texto-propu {
+            margin-bottom: 30px;
+            display: block;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .botones-propu {
+            display: flex; justify-content: center; gap: 30px;
+            margin-top: 30px; flex-wrap: wrap;
+        }
+        
+        .boton-si {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            color: white; border: none; border-radius: 50px;
+            padding: 15px 40px; font-size: 22px; cursor: pointer;
+            font-family: 'Georgia', serif; font-weight: bold;
+            box-shadow: 0 0 25px rgba(255, 20, 147, 0.7);
+            transition: all 0.3s; min-width: 140px;
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px;
+        }
+        
+        .boton-si:hover, .boton-si:active {
+            transform: scale(1.1); background: linear-gradient(45deg, #ff0066, #ff1493);
+            box-shadow: 0 0 35px rgba(255, 20, 147, 0.9);
+        }
+        
+        .boton-si:active {
+            transform: scale(0.95);
+        }
+        
+        .carta {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95); display: none;
+            justify-content: center; align-items: center; z-index: 100;
+            padding: 20px; overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .contenido-carta {
+            background: rgba(26, 0, 26, 0.95); color: #ffb6c1;
+            padding: 40px; max-width: 800px; width: 90%; border-radius: 20px;
+            border: 2px solid #ff69b4; opacity: 0; transform: translateY(50px);
+            line-height: 1.7; font-size: 18px; position: relative;
+            transition: opacity 0.8s, transform 0.8s;
+            box-shadow: 0 0 50px rgba(255, 20, 147, 0.3);
+            max-height: 85vh; overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .titulo-carta {
+            text-align: center; font-size: 32px; margin-bottom: 30px; 
+            color: #ff1493; font-style: italic;
+            text-shadow: 0 0 15px rgba(255, 20, 147, 0.7);
+        }
+        
+        .firma {
+            text-align: right; font-style: italic; margin-top: 40px; 
+            font-size: 24px; color: #ffb6c1; opacity: 0;
+            transition: opacity 1s; padding-right: 20px;
+            font-family: 'Brush Script MT', cursive;
+        }
+        
+        .poema {
+            font-style: italic; text-align: center; margin: 30px 0; 
+            padding: 20px; border-left: 2px solid #ff69b4;
+            border-right: 2px solid #ff69b4; line-height: 1.6;
+            color: #ffccdd;
+        }
+        
+        .flor {
+            position: absolute; font-size: 28px; opacity: 0; z-index: 2;
+            animation: aparecerFlor 8s forwards;
+            pointer-events: none; user-select: none;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+        
+        .corazon-pequeno {
+            position: absolute; color: #ff1493; font-size: 24px; 
+            opacity: 0; z-index: 2; animation: flotarCorazon 3s forwards;
+        }
+        
+        .boton-musica {
+            position: absolute; top: 20px; right: 20px;
+            background: #ff1493; color: white; border: none; border-radius: 50%;
+            width: 60px; height: 60px; font-size: 24px; cursor: pointer;
+            z-index: 50; box-shadow: 0 0 20px rgba(255, 20, 147, 0.7);
+            display: none; justify-content: center; align-items: center;
+            transition: all 0.3s;
+            touch-action: manipulation;
+        }
+        
+        .boton-musica:hover {
+            transform: scale(1.1); background: #ff0066;
+            box-shadow: 0 0 25px rgba(255, 20, 147, 0.9);
+        }
+        
+        .boton-volver {
+            position: absolute; bottom: 70px; left: 50%; 
+            transform: translateX(-50%); background: #ff1493; color: white; 
+            border: none; border-radius: 25px; padding: 12px 25px; 
+            font-size: 16px; cursor: pointer; z-index: 50; display: none; 
+            align-items: center; gap: 10px; transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.7);
+            touch-action: manipulation;
+        }
+        
+        .boton-volver:hover {
+            transform: translateX(-50%) scale(1.05); background: #ff0066;
+            box-shadow: 0 0 25px rgba(255, 20, 147, 0.9);
+        }
+        
+        /* Efecto de cierre al redirigir */
+        .efecto-cierre {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #ff1493, #ff69b4, #000);
+            z-index: 9999; opacity: 0; pointer-events: none;
+            transition: opacity 1s;
+        }
+        
+        @keyframes latido {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.1); }
+        }
+        
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes aparecerFlor {
+            0% { opacity: 0; transform: translateY(20px) rotate(0deg) scale(0.8); }
+            20% { opacity: 0.8; transform: translateY(0) rotate(180deg) scale(1.1); }
+            100% { opacity: 0.7; transform: translateY(0) rotate(360deg) scale(1); }
+        }
+        
+        @keyframes aparecerMensaje {
+            0% { opacity: 0; transform: translateY(20px) translate(-50%, -50%); }
+            100% { opacity: 1; transform: translateY(0) translate(-50%, -50%); }
+        }
+        
+        @keyframes flotarCorazon {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            50% { opacity: 1; transform: translateY(-50px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-100px) scale(1); }
+        }
+        
+        @keyframes brillar {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        
+        /* RESPONSIVE MEJORADO PARA CELULAR */
+        @media (max-width: 768px) {
+            .corazon { width: 200px; height: 200px; }
+            .corazon:before, .corazon:after { width: 200px; height: 200px; }
+            .corazon:before { top: -100px; }
+            .corazon:after { left: 100px; }
+            .texto-corazon { font-size: 20px; width: 140px; }
+            .contenido-carta { 
+                padding: 25px; font-size: 16px; max-height: 75vh; 
+                width: 95%; margin: 10px;
+            }
+            .titulo-carta { font-size: 26px; margin-bottom: 20px; }
+            .mensaje-propu { 
+                font-size: 28px; padding: 30px 20px; 
+                width: 95%; max-width: 95%;
+            }
+            .texto-propu {
+                font-size: 30px;
+                line-height: 1.3;
+            }
+            .boton-si { 
+                padding: 12px 30px; font-size: 20px; 
+                min-width: 120px; 
+            }
+            .boton-volver { 
+                bottom: 50px; padding: 10px 20px; 
+                font-size: 15px; width: auto; 
+            }
+            .boton-musica { 
+                width: 50px; height: 50px; font-size: 20px; 
+                top: 15px; right: 15px;
+            }
+            .firma { font-size: 22px; margin-top: 30px; }
+            .poema { font-size: 15px; padding: 15px; margin: 20px 0; }
+            .flor { font-size: 24px; }
+            .botones-propu { 
+                gap: 20px; margin-top: 30px; 
+                flex-direction: column; 
+            }
+            .corazon-contenedor {
+                width: 200px;
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contenido-carta { 
+                padding: 20px; font-size: 15px; 
+                width: 95%; max-height: 70vh; 
+            }
+            .titulo-carta { font-size: 22px; }
+            .mensaje-propu { 
+                font-size: 24px; padding: 25px 15px; 
+            }
+            .texto-propu {
+                font-size: 26px;
+                margin-bottom: 25px;
+            }
+            .boton-si { 
+                padding: 10px 25px; font-size: 18px; 
+                min-width: 100px; width: 100%;
+                max-width: 200px;
+            }
+            .firma { font-size: 20px; }
+            .corazon-contenedor { 
+                width: 180px; height: 180px; 
+            }
+            .corazon { width: 180px; height: 180px; }
+            .corazon:before, .corazon:after { 
+                width: 180px; height: 180px; 
+            }
+            .corazon:before { top: -90px; }
+            .corazon:after { left: 90px; }
+            .botones-propu { 
+                gap: 15px; flex-direction: column; 
+                align-items: center;
+            }
+            .boton-volver {
+                bottom: 40px;
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .mensaje-propu { font-size: 22px; }
+            .texto-propu { font-size: 24px; }
+            .boton-si { font-size: 16px; padding: 8px 20px; }
+        }
+        
+        /* Optimización para iOS */
+        @supports (-webkit-touch-callout: none) {
+            .contenedor {
+                height: -webkit-fill-available;
+            }
+            .boton-si, .boton-volver, .boton-musica {
+                cursor: pointer;
+            }
+        }
+        
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 105, 180, 0.1); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #ff69b4; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff1493; }
+    </style>
+</head>
+<body>
+    <div class="contenedor" id="contenedor">
+        <div class="corazon-contenedor" id="corazon">
+            <div class="corazon"></div>
+            <div class="texto-corazon">Te amo<br>Briel</div>
+        </div>
+        <button class="boton-musica" id="botonMusica" style="display: none;">
+            <i class="fas fa-pause"></i>
+        </button>
+        
+        <!-- MENSAJE DE PROPUESTA -->
+        <div class="mensaje-propu" id="mensajePropu">
+            <span class="texto-propu">¿Querés casarte conmigo?</span>
+            <div class="botones-propu">
+                <button class="boton-si" id="botonSi1">
+                    <i class="fas fa-heart"></i> SÍ
+                </button>
+                <button class="boton-si" id="botonSi2">
+                    <i class="fas fa-gem"></i> SÍ
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <button class="boton-volver" id="botonVolver">
+        <i class="fas fa-heart"></i> Volver a leer la carta
+    </button>
+    
+    <div class="carta" id="carta">
+        <div class="contenido-carta" id="contenidoCarta">
+            <h1 class="titulo-carta">Mi amor,</h1>
+            <div id="textoCarta"></div>
+            <p class="firma" id="firmaCarta">Siempre tuyo</p>
+        </div>
+        <button class="boton-musica" id="cerrarCarta" style="top: 20px; right: 20px; display: none;">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- EFECTO DE CIERRE -->
+    <div class="efecto-cierre" id="efectoCierre"></div>
+
+    <audio id="audio" loop preload="auto">
+        <source src="take-on-me.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <script>
+        // ========== CONFIGURACIÓN ==========
+        
+        // FLORES Y CORAZONES
+        const flores = ['🌹', '🌸', '🌺', '🌷', '🌻', '💐', '🥀', '🌼', '🪷', '💮'];
+        const corazones = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💖', '💗', '💓', '💞', '💕'];
+        
+        // TEXTO EXACTO DE LA CARTA
+        const textoCompleto = `Quería sentarme a escribirte con el corazón tranquilo y la mente clara, aunque la verdad es que cuando pienso en vos todo se desordena un poco, pero para bien. Estos cinco meses a tu lado fueron algo que no sabía que podía existir de esta forma. Gracias, de verdad, por todo el cariño que me das, por cómo me hacés sentir querido, acompañado y valorado. Gracias por estar, por elegir quedarte y por amar como amás.
+
+Desde que llegaste a mi vida, sos lo primero que pienso cuando me despierto y lo último antes de dormir. Sos hermosa, y no lo digo solo por fuera, sino por todo lo que sos. Tu forma de hablar, de sentir, de preocuparte, de cuidar… todo en vos me mueve algo adentro. Con vos entendí que el amor no es solo emoción, también es calma, confianza y ganas reales de construir.
+
+Yo quiero todo con vos. Quiero un futuro a tu lado, quiero planes, sueños, metas compartidas. Quiero estar en tus días buenos y también en los difíciles, ser apoyo, ser abrazo, ser hogar. Quiero hacerte la mujer más feliz del mundo, no por promesas grandes, sino por estar siempre, por cuidarte y por amarte bien.
+
+Por vos bajaría la luna si hiciera falta. Mi corazón late por vos y mi cabeza piensa en vos, porque sos eso que me ordena cuando todo pesa, lo que me mantiene de pie, lo que me hace sentir verdaderamente vivo. Cada día a tu lado sé que va a ser mágico, no porque todo sea perfecto, sino porque es con vos, y eso lo cambia todo.
+
+Gracias por estos cinco meses tan llenos de amor, de aprendizaje y de momentos que ya guardo como los más lindos. Te amo más de lo que sé decir, pero aun así voy a seguir intentándito todos los días. Te elijo hoy, mañana y siempre.
+
+Te dedico estas palabras de Julio Cortázar, que dicen mucho de lo que siento por vos:
+
+Y después de hacer todo,
+de que nada quede en el medio,
+ni palabras, ni silencios,
+ni miradas, ni distancias,
+solo quedamos vos y yo,
+y eso alcanza.`;
+
+        const textoFirma = "Siempre tuyo";
+        
+        // URL de TikTok para redireccionar
+        const tiktokURL = "https://www.tiktok.com/@coconats.9/video/7357323280132476166";
+        
+        // ========== VARIABLES ==========
+        let musicaReproduciendo = false;
+        let cartaMostrada = false;
+        let textoIndex = 0;
+        let textoEscribiendose = false;
+        let musicaIniciada = false;
+        let propuestaMostrada = false;
+        
+        // ========== ELEMENTOS ==========
+        const contenedor = document.getElementById('contenedor');
+        const corazon = document.getElementById('corazon');
+        const mensajePropu = document.getElementById('mensajePropu');
+        const botonSi1 = document.getElementById('botonSi1');
+        const botonSi2 = document.getElementById('botonSi2');
+        const carta = document.getElementById('carta');
+        const contenidoCarta = document.getElementById('contenidoCarta');
+        const textoCarta = document.getElementById('textoCarta');
+        const firmaCarta = document.getElementById('firmaCarta');
+        const audio = document.getElementById('audio');
+        const botonMusica = document.getElementById('botonMusica');
+        const botonVolver = document.getElementById('botonVolver');
+        const cerrarCartaBtn = document.getElementById('cerrarCarta');
+        const efectoCierre = document.getElementById('efectoCierre');
+        
+        // ========== FUNCIONES ==========
+        
+        // CREAR FLORES
+        function crearFlores() {
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const flor = document.createElement('div');
+                    flor.className = 'flor';
+                    flor.textContent = flores[Math.floor(Math.random() * flores.length)];
+                    
+                    const lado = i < 30 ? 'izquierda' : 'derecha';
+                    let left;
+                    
+                    if (lado === 'izquierda') {
+                        left = Math.random() * 45;
+                    } else {
+                        left = 55 + Math.random() * 45;
+                    }
+                    
+                    flor.style.left = left + 'vw';
+                    flor.style.top = (10 + Math.random() * 80) + 'vh';
+                    flor.style.fontSize = (24 + Math.random() * 20) + 'px';
+                    flor.style.animationDelay = (Math.random() * 3) + 's';
+                    flor.style.opacity = '0.6';
+                    
+                    contenedor.appendChild(flor);
+                }, i * 100);
+            }
+        }
+        
+        // CREAR CORAZONES FLOTANTES
+        function crearCorazonesFlotantes() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const corazonPequeno = document.createElement('div');
+                    corazonPequeno.className = 'corazon-pequeno';
+                    corazonPequeno.textContent = corazones[Math.floor(Math.random() * corazones.length)];
+                    
+                    const x = Math.random() * 100;
+                    corazonPequeno.style.left = x + 'vw';
+                    corazonPequeno.style.top = '100vh';
+                    corazonPequeno.style.fontSize = (20 + Math.random() * 40) + 'px';
+                    corazonPequeno.style.animationDelay = (Math.random() * 2) + 's';
+                    
+                    document.body.appendChild(corazonPequeno);
+                    
+                    setTimeout(() => {
+                        if (corazonPequeno.parentNode) corazonPequeno.remove();
+                    }, 4000);
+                }, i * 300);
+            }
+        }
+        
+        // REPRODUCIR MÚSICA
+        function reproducirMusica() {
+            audio.volume = 0.5;
+            audio.currentTime = 0;
+            
+            const playPromise = audio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    musicaReproduciendo = true;
+                    musicaIniciada = true;
+                    botonMusica.style.display = 'flex';
+                    botonMusica.innerHTML = '<i class="fas fa-pause"></i>';
+                }).catch(error => {
+                    const activarAudio = () => {
+                        audio.play().then(() => {
+                            musicaReproduciendo = true;
+                            musicaIniciada = true;
+                            botonMusica.style.display = 'flex';
+                            botonMusica.innerHTML = '<i class="fas fa-pause"></i>';
+                        });
+                        document.removeEventListener('click', activarAudio);
+                    };
+                    document.addEventListener('click', activarAudio, { once: true });
+                });
+            }
+        }
+        
+        function toggleMusica() {
+            if (!musicaIniciada) {
+                reproducirMusica();
+                return;
+            }
+            
+            if (musicaReproduciendo) {
+                audio.pause();
+                botonMusica.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                audio.play().then(() => {
+                    botonMusica.innerHTML = '<i class="fas fa-pause"></i>';
+                });
+            }
+            musicaReproduciendo = !musicaReproduciendo;
+        }
+        
+        // ESCRIBIR TEXTO RÁPIDO
+        function escribirTexto() {
+            textoIndex = 0;
+            textoCarta.innerHTML = '';
+            firmaCarta.style.opacity = '0';
+            textoEscribiendose = true;
+            
+            function escribirLetra() {
+                if (textoIndex < textoCompleto.length) {
+                    if (textoCompleto.charAt(textoIndex) === '\n') {
+                        if (textoIndex > 0 && textoCompleto.charAt(textoIndex-1) === '.') {
+                            textoCarta.innerHTML += '<br><br>';
+                        } else {
+                            textoCarta.innerHTML += '<br>';
+                        }
+                    } else {
+                        textoCarta.innerHTML += textoCompleto.charAt(textoIndex);
+                    }
+                    textoIndex++;
+                    
+                    // VELOCIDAD RÁPIDA: 40ms
+                    setTimeout(escribirLetra, 40);
+                    textoCarta.scrollTop = textoCarta.scrollHeight;
+                } else {
+                    textoEscribiendose = false;
+                    setTimeout(escribirFirma, 300);
+                }
+            }
+            
+            function escribirFirma() {
+                firmaCarta.innerHTML = '';
+                let firmaIndex = 0;
+                
+                function escribirLetraFirma() {
+                    if (firmaIndex < textoFirma.length) {
+                        firmaCarta.innerHTML += textoFirma.charAt(firmaIndex);
+                        firmaIndex++;
+                        setTimeout(escribirLetraFirma, 60);
+                    } else {
+                        setTimeout(() => {
+                            firmaCarta.style.opacity = '1';
+                        }, 300);
+                    }
+                }
+                
+                escribirLetraFirma();
+            }
+            
+            setTimeout(escribirLetra, 200);
+        }
+        
+        // MOSTRAR CARTA
+        function mostrarCarta() {
+            carta.style.display = 'flex';
+            cerrarCartaBtn.style.display = 'flex';
+            cartaMostrada = true;
+            botonVolver.style.display = 'flex';
+            
+            setTimeout(() => {
+                contenidoCarta.style.opacity = '1';
+                contenidoCarta.style.transform = 'translateY(0)';
+            }, 100);
+            
+            if (!musicaIniciada) {
+                reproducirMusica();
+            }
+            
+            escribirTexto();
+            crearCorazonesFlotantes();
+            
+            // Más flores
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const flor = document.createElement('div');
+                    flor.className = 'flor';
+                    flor.textContent = flores[Math.floor(Math.random() * flores.length)];
+                    flor.style.left = Math.random() * 100 + 'vw';
+                    flor.style.top = Math.random() * 100 + 'vh';
+                    flor.style.fontSize = (20 + Math.random() * 30) + 'px';
+                    flor.style.animationDelay = (Math.random() * 2) + 's';
+                    contenedor.appendChild(flor);
+                }, i * 150);
+            }
+        }
+        
+        // MOSTRAR PROPUESTA DE MATRIMONIO
+        function mostrarPropuesta() {
+            if (propuestaMostrada) return;
+            
+            propuestaMostrada = true;
+            mensajePropu.style.display = 'block';
+            
+            // Ocultar otros elementos
+            corazon.style.display = 'none';
+            botonMusica.style.display = 'none';
+            textoCorazon.style.display = 'none';
+            
+            // Animación de aparición
+            setTimeout(() => {
+                mensajePropu.style.opacity = '1';
+                
+                // Crear efecto de corazones alrededor
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const corazon = document.createElement('div');
+                        corazon.className = 'corazon-pequeno';
+                        corazon.textContent = '💖';
+                        corazon.style.left = (Math.random() * 80 + 10) + 'vw';
+                        corazon.style.top = (Math.random() * 80 + 10) + 'vh';
+                        corazon.style.fontSize = (30 + Math.random() * 40) + 'px';
+                        corazon.style.animation = 'flotarCorazon 4s forwards';
+                        document.body.appendChild(corazon);
+                        
+                        setTimeout(() => {
+                            if (corazon.parentNode) corazon.remove();
+                        }, 4000);
+                    }, i * 100);
+                }
+            }, 100);
+        }
+        
+        function cerrarCarta() {
+            carta.style.display = 'none';
+            cerrarCartaBtn.style.display = 'none';
+            contenidoCarta.style.opacity = '0';
+            contenidoCarta.style.transform = 'translateY(50px)';
+            cartaMostrada = false;
+            botonVolver.style.display = 'none';
+            
+            // Mostrar propuesta después de cerrar la carta
+            setTimeout(() => {
+                mostrarPropuesta();
+            }, 800);
+        }
+        
+        // FUNCIÓN PARA REDIRIGIR A TIKTOK CON EFECTO DE CIERRE
+        function redirigirATiktok() {
+            // Mostrar efecto de cierre
+            efectoCierre.style.opacity = '1';
+            efectoCierre.style.pointerEvents = 'all';
+            
+            // Detener música
+            audio.pause();
+            
+            // Redirigir después del efecto
+            setTimeout(() => {
+                // Abre en nueva pestaña y cierra la actual
+                window.open(tiktokURL, '_blank');
+                
+                // Intenta cerrar la ventana actual (solo funciona si fue abierta por script)
+                setTimeout(() => {
+                    window.close();
+                }, 100);
+                
+                // Si no se puede cerrar, muestra mensaje
+                setTimeout(() => {
+                    if (!window.closed) {
+                        efectoCierre.innerHTML = `
+                            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center; padding: 20px;">
+                                <h2 style="font-size: 24px; margin-bottom: 20px;">¡Gracias por decir que SÍ! 💍</h2>
+                                <p style="font-size: 18px; margin-bottom: 30px;">El video se abrió en otra pestaña.</p>
+                                <p style="font-size: 16px; opacity: 0.8;">Puedes cerrar esta ventana.</p>
+                            </div>
+                        `;
+                    }
+                }, 2000);
+            }, 1000);
+        }
+        
+        // ========== INICIALIZACIÓN ==========
+        window.addEventListener('load', () => {
+            console.log("💖 Página cargada - Lista para compartir");
+            
+            crearFlores();
+            
+            // Desbloquear audio para navegadores móviles
+            document.addEventListener('touchstart', function desbloquearAudioInicial() {
+                audio.volume = 0.01;
+                audio.play().then(() => {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }).catch(e => console.log("Audio listo"));
+                document.removeEventListener('touchstart', desbloquearAudioInicial);
+            }, { once: true });
+            
+            // También desbloquear con clic para desktop
+            document.addEventListener('click', function desbloquearAudioClick() {
+                audio.volume = 0.01;
+                audio.play().then(() => {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }).catch(e => console.log("Audio listo"));
+                document.removeEventListener('click', desbloquearAudioClick);
+            }, { once: true });
+            
+            // Verificar si es móvil
+            const esMovil = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            if (esMovil) {
+                console.log("📱 Modo móvil detectado - Interfaz optimizada");
+            }
+        });
+        
+        // ========== EVENTOS ==========
+        corazon.addEventListener('click', () => {
+            if (!cartaMostrada || !textoEscribiendose) {
+                corazon.style.transform = 'scale(1.15)';
+                setTimeout(() => corazon.style.transform = 'scale(1)', 300);
+                
+                if (!musicaIniciada) {
+                    reproducirMusica();
+                }
+                
+                setTimeout(() => {
+                    mostrarCarta();
+                }, 500);
+            }
+        });
+        
+        // Eventos táctiles para móviles
+        corazon.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            corazon.style.transform = 'scale(1.15)';
+        });
+        
+        corazon.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            if (!cartaMostrada || !textoEscribiendose) {
+                if (!musicaIniciada) {
+                    reproducirMusica();
+                }
+                
+                setTimeout(() => {
+                    mostrarCarta();
+                }, 500);
+            }
+            setTimeout(() => corazon.style.transform = 'scale(1)', 300);
+        });
+        
+        botonMusica.addEventListener('click', toggleMusica);
+        botonMusica.addEventListener('touchstart', (e) => e.stopPropagation());
+        
+        cerrarCartaBtn.addEventListener('click', cerrarCarta);
+        botonVolver.addEventListener('click', mostrarCarta);
+        
+        carta.addEventListener('click', (e) => {
+            if (e.target === carta) {
+                cerrarCarta();
+            }
+        });
+        
+        // Eventos para los botones SÍ
+        [botonSi1, botonSi2].forEach(boton => {
+            boton.addEventListener('click', redirigirATiktok);
+            boton.addEventListener('touchstart', (e) => {
+                e.stopPropagation();
+                boton.style.transform = 'scale(0.95)';
+            });
+            boton.addEventListener('touchend', (e) => {
+                e.stopPropagation();
+                setTimeout(() => {
+                    boton.style.transform = 'scale(1)';
+                    redirigirATiktok();
+                }, 100);
+            });
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && cartaMostrada) {
+                cerrarCarta();
+            }
+            if (propuestaMostrada && (e.key === 'Enter' || e.key === ' ')) {
+                redirigirATiktok();
+            }
+        });
+        
+        // Prevenir zoom en móviles
+        document.addEventListener('touchmove', (e) => {
+            if (e.scale !== 1) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+        
+        // Flores al mover mouse (solo desktop)
+        if (!/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+            document.addEventListener('mousemove', (e) => {
+                if (!cartaMostrada && Math.random() > 0.85) {
+                    const flor = document.createElement('div');
+                    flor.className = 'flor';
+                    flor.textContent = flores[Math.floor(Math.random() * flores.length)];
+                    flor.style.left = e.clientX + 'px';
+                    flor.style.top = e.clientY + 'px';
+                    flor.style.fontSize = (20 + Math.random() * 25) + 'px';
+                    flor.style.animationDuration = '4s';
+                    flor.style.opacity = '0.8';
+                    flor.style.zIndex = '5';
+                    contenedor.appendChild(flor);
+                    
+                    setTimeout(() => {
+                        if (flor.parentNode) flor.remove();
+                    }, 4000);
+                }
+            });
+        }
+        
+        console.log("✅ Página lista para compartir:");
+        console.log("1. Texto corregido: '¿Querés casarte conmigo?'");
+        console.log("2. Sin mensaje 'Sos la persona más especial'");
+        console.log("3. Totalmente responsive para móviles");
+        console.log("4. Efecto de cierre al redirigir");
+        console.log("5. Optimizado para compartir en web");
+        console.log("6. URL de destino: " + tiktokURL);
+    </script>
+</body>
+</html>
